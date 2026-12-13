@@ -4,7 +4,6 @@ const CHAT_KEY = 'human-values-ai.chat.v1';
 const NOTES_KEY = 'human-values-ai.notes.v1';
 const byId = (id) => document.getElementById(id);
 
-const loginView = byId('login-view');
 const appView = byId('app-view');
 const chatMessages = byId('chat-messages');
 let messages = readStoredArray(CHAT_KEY);
@@ -45,9 +44,7 @@ function persist(key, value, statusId) {
 }
 
 function showWorkspace(isSignedIn) {
-  loginView.classList.toggle('hidden', isSignedIn);
   appView.classList.toggle('hidden', !isSignedIn);
-  byId('logout-button').classList.toggle('hidden', !isSignedIn);
   if (isSignedIn) {
     renderMessages();
     renderNotes();
@@ -99,34 +96,6 @@ function renderNotes() {
     list.append(item);
   }
 }
-
-byId('login-form').addEventListener('submit', async (event) => {
-  event.preventDefault();
-  const button = event.currentTarget.querySelector('button[type="submit"]');
-  button.disabled = true;
-  setStatus('login-status', '');
-  try {
-    await api('/api/login', {
-      method: 'POST',
-      body: JSON.stringify({ code: byId('access-code').value })
-    });
-    byId('access-code').value = '';
-    showWorkspace(true);
-  } catch (error) {
-    setStatus('login-status', error.message);
-  } finally {
-    button.disabled = false;
-  }
-});
-
-byId('logout-button').addEventListener('click', async () => {
-  try {
-    await api('/api/logout', { method: 'POST' });
-    showWorkspace(false);
-  } catch (error) {
-    setStatus('login-status', error.message);
-  }
-});
 
 byId('chat-form').addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -221,9 +190,7 @@ byId('notes-tab').addEventListener('click', () => {
 
 renderMessages();
 renderNotes();
-api('/api/session')
-  .then(() => showWorkspace(true))
-  .catch(() => showWorkspace(false));
+showWorkspace(true);
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('/service-worker.js').catch((error) => {

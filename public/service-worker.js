@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'human-values-ai-v1';
+const CACHE_NAME = 'human-values-ai-v2';
 const APP_FILES = [
   '/',
   '/app.js',
