@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#142a3b">
+    <meta name="description" content="A private, advisory-only human values AI prototype.">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <title>Human Values AI</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Human Values AI home">
+          <span class="brand-mark" aria-hidden="true">HV</span>
+          <span>Human Values AI</span>
+        </a>
+        <button id="logout-button" class="button button-quiet hidden" type="button">Sign out</button>
+      </header>
+
+      <section id="login-view" class="card login-card" aria-labelledby="login-title">
+        <p class="eyebrow">Private prototype</p>
+        <h1 id="login-title">Welcome</h1>
+        <p>Enter the private access code to continue.</p>
+        <form id="login-form" class="stack">
+          <label for="access-code">Access code</label>
+          <input id="access-code" name="code" type="password" autocomplete="current-password" required maxlength="256">
+          <button class="button button-primary" type="submit">Continue</button>
+          <p id="login-status" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="app-view" class="hidden" aria-label="Human Values AI workspace">
+        <div class="intro">
+          <p class="eyebrow">Level 1 · Advisory only</p>
+          <h1>Think it through, together.</h1>
+          <p>The assistant can help explore a question. You remain responsible for every decision.</p>
+        </div>
+
+        <aside class="notice" role="note">
+          <strong>Prototype source note</strong>
+          <p>The approved test set, lesson, Constitution, and Defense Module are not included in this build. The assistant does not claim to apply them.</p>
+        </aside>
+
+        <nav class="tabs" aria-label="Workspace sections">
+          <button class="tab active" id="chat-tab" type="button" aria-selected="true">Chat</button>
+          <button class="tab" id="notes-tab" type="button" aria-selected="false">Decision notes</button>
+        </nav>
+
+        <section id="chat-panel" class="card panel" aria-labelledby="chat-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Private to this browser</p>
+              <h2 id="chat-heading">Conversation</h2>
+            </div>
+            <button id="clear-chat-button" class="button button-quiet" type="button">Clear chat</button>
+          </div>
+          <div id="chat-messages" class="messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+          <p id="chat-status" class="status" role="status" aria-live="polite"></p>
+          <form id="chat-form" class="composer">
+            <label class="sr-only" for="chat-input">Your message</label>
+            <textarea id="chat-input" name="message" rows="3" maxlength="6000" placeholder="What would you like to think through?" required></textarea>
+            <div class="composer-footer">
+              <span class="muted">Avoid sensitive or confidential details.</span>
+              <button id="send-button" class="button button-primary" type="submit">Send</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="notes-panel" class="card panel hidden" aria-labelledby="notes-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Stored on this device only</p>
+              <h2 id="notes-heading">Decision notes</h2>
+            </div>
+            <button id="clear-notes-button" class="button button-quiet" type="button">Clear notes</button>
+          </div>
+          <form id="note-form" class="stack">
+            <label for="note-title">Question or decision</label>
+            <input id="note-title" name="title" maxlength="160" required placeholder="What are you deciding?">
+            <label for="note-body">Notes</label>
+            <textarea id="note-body" name="body" rows="4" maxlength="4000" placeholder="Options, uncertainties, and what matters to you…"></textarea>
+            <button class="button button-primary" type="submit">Save note</button>
+          </form>
+          <p id="notes-status" class="status" role="status" aria-live="polite"></p>
+          <div id="decision-notes" class="note-list"></div>
+        </section>
+
+        <div class="export-row">
+          <p>Chat and notes stay in this browser unless you export them.</p>
+          <button id="export-button" class="button button-secondary" type="button">Export records</button>
+        </div>
+        <footer class="footer">Early prototype. Not emergency support, professional advice, or an independently validated system.</footer>
+      </section>
+    </main>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
