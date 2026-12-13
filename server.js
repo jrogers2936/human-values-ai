@@ -108,7 +108,7 @@ function getCookie(request, name) {
 }
 
 function isAuthenticated(request) {
-  return isValidSessionToken(getCookie(request, SESSION_COOKIE), process.env.APP_ACCESS_CODE);
+  return true;
 }
 
 function sessionCookie(token, maxAge) {
@@ -154,19 +154,7 @@ async function serveStatic(pathname, response) {
 }
 
 async function handleLogin(request, response) {
-  const body = await readJson(request);
-  if (typeof body.code !== 'string' || body.code.length > 256) {
-    throw new HttpError(400, 'Enter the access code.');
-  }
-  if (!safeEqual(body.code, process.env.APP_ACCESS_CODE)) {
-    throw new HttpError(401, 'The access code is not correct.');
-  }
-  sendJson(response, 200, { authenticated: true }, {
-    'Set-Cookie': sessionCookie(
-      createSessionToken(process.env.APP_ACCESS_CODE),
-      SESSION_TTL_SECONDS
-    )
-  });
+  sendJson(response, 200, { authenticated: true });
 }
 
 async function handleChat(request, response) {
@@ -275,10 +263,6 @@ function loadEnvFile() {
 
 function startServer() {
   loadEnvFile();
-  if (!process.env.APP_ACCESS_CODE) {
-    throw new Error('APP_ACCESS_CODE must be set before starting the server.');
-  }
-
   const port = Number(process.env.PORT || 3000);
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
     throw new Error('PORT must be a whole number between 1 and 65535.');
